@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="nl">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260713-05-4d7706e"}');</script><script src="/_sdk/f432b76fb310b513.telemetry_sdk.js" integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Republic of Gamers Shop</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/0179d719c431a79e.data_sdk.js" integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="></script>
+  <style>
+    body { font-family: 'Rajdhani', sans-serif; }
+    :root { --accent: #ff0033; --bg: #0a0a0a; --surface: #111; --text: #fff; --text-muted: #aaa; }
+    .light-mode { --bg: #f0f0f0; --surface: #fff; --text: #111; --text-muted: #555; }
+    .neon-glow { box-shadow: 0 0 8px var(--accent), 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent); }
+    .neon-border { border: 1px solid var(--accent); }
+    .neon-text { text-shadow: 0 0 10px var(--accent); }
+    .accent-color { color: var(--accent); }
+    .accent-bg { background: var(--accent); }
+    .surface-bg { background: var(--surface); }
+    .main-bg { background: var(--bg); color: var(--text); }
+    .text-muted { color: var(--text-muted); }
+    #cart-panel { transition: transform 0.3s; }
+    #cart-panel.hidden-panel { transform: translateX(100%); }
+    #settings-panel { transition: transform 0.3s; }
+    #settings-panel.hidden-panel { transform: translateX(-100%); }
+    .badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 700; text-transform: uppercase; }
+    .badge-new { background: #00ff88; color: #000; }
+    .badge-sale { background: #ff6600; color: #000; }
+    .badge-popular { background: #ff0033; color: #fff; }
+    .badge-bestseller { background: #ffd700; color: #000; }
+    .star { color: #ffd700; }
+    .star-empty { color: #333; }
+    .light-mode .star-empty { color: #ccc; }
+    .product-card { transition: transform 0.2s, box-shadow 0.2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 0 20px var(--accent), 0 8px 32px rgba(0,0,0,0.5); }
+    .gaming-btn { position: relative; overflow: hidden; }
+    .gaming-btn::after { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; background: rgba(255,255,255,0.3); border-radius: 50%; transform: translate(-50%,-50%); transition: width 0.4s, height 0.4s; }
+    .gaming-btn:active::after { width: 200px; height: 200px; }
+    #particles-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .z-content { position: relative; z-index: 1; }
+    .tab-active { border-bottom: 2px solid var(--accent); color: var(--accent); }
+    .spin-wheel { transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+    .wishlist-heart { transition: transform 0.2s; }
+    .wishlist-heart.active { color: #ff0033; transform: scale(1.3); }
+    .light-mode .surface-bg { background: #fff; }
+    .light-mode .neon-border { border-color: var(--accent); }
+    input, textarea, select { background: var(--surface); border: 1px solid #333; color: var(--text); }
+    .light-mode input, .light-mode textarea, .light-mode select { background: #f8f8f8; border-color: #ddd; color: #111; }
+  </style>
+  <script src="/_sdk/9432170dbd2ae0df.resizing_sdk.js" type="text/javascript" integrity="sha512-FeT+58sb1f9ejWPWFjCbJvTT+SDwGV+ngrHUnlO7TWEOoqwOLj6p256kO3vOL7DIWl1cIgrobiof8v2bOigwPg=="></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen w-full main-bg">
+  <canvas id="particles-canvas"></canvas><!-- Intro Screen --> <!-- Intro Screen -->
+  <div id="intro-screen" class="fixed inset-0 bg-black z-[100] flex items-center justify-center overflow-hidden">
+   <style>
+    @keyframes scanlines { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+    @keyframes glitch { 0%, 100% { transform: translate(0); } 20% { transform: translate(-2px, 2px); } 40% { transform: translate(-2px, -2px); } 60% { transform: translate(2px, 2px); } 80% { transform: translate(2px, -2px); } }
+    @keyframes pulse-glow { 0%, 100% { opacity: 0.5; text-shadow: 0 0 10px var(--accent); } 50% { opacity: 1; text-shadow: 0 0 30px var(--accent), 0 0 60px color-mix(in srgb, var(--accent) 50%, transparent); } }
+    @keyframes slide-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .intro-container { text-align: center; animation: slide-up 0.8s ease-out; }
+    .intro-logo { font-size: 6rem; margin-bottom: 1rem; animation: pulse-glow 2s ease-in-out infinite; }
+    .intro-title { font-size: 3rem; font-weight: 700; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; animation: glitch 0.3s infinite, pulse-glow 2s ease-in-out infinite; margin-bottom: 0.5rem; }
+    .intro-subtitle { font-size: 1.2rem; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; animation: slide-up 1s ease-out 0.2s both; margin-bottom: 2rem; }
+    .intro-scanlines { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 1px, transparent 1px, transparent 2px); pointer-events: none; animation: scanlines 0.08s linear infinite; }
+    .intro-button { padding: 1rem 2.5rem; background: var(--accent); color: #000; border: none; border-radius: 0.5rem; font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; animation: slide-up 1.2s ease-out 0.4s both; transition: all 0.3s; box-shadow: 0 0 20px var(--accent); }
+    .intro-button:hover { transform: scale(1.05); box-shadow: 0 0 40px var(--accent), 0 0 60px color-mix(in srgb, var(--accent) 50%, transparent); }
+    .intro-button:active { transform: scale(0.95); }
+   </style>
+   <div class="intro-container z-10">
+    <div class="intro-logo">
+     🎮
+    </div>
+    <h1 class="intro-title">ROG SHOP</h1>
+    <p class="intro-subtitle">Next-Gen Gear // Level Up</p><button id="enter-btn" class="intro-button">Verder →</button>
+   </div>
+   <div class="intro-scanlines"></div>
+  </div>
+  <div class="z-content hidden" id="main-content">
+   <!-- Header -->
+   <header class="py-4 px-4 flex items-center justify-between max-w-7xl mx-auto flex-wrap gap-3">
+    <div class="flex items-center gap-3">
+     <button id="settings-toggle" class="p-2 rounded-lg neon-border surface-bg hover:opacity-80 transition-all"><i data-lucide="settings" style="width:20px;height:20px" class="accent-color"></i></button>
+     <div>
+      <h1 data-template-id="shop-title" class="canva-text text-3xl font-bold neon-text uppercase tracking-widest"></h1>
+      <p data-template-id="shop-subtitle" class="canva-text text-sm uppercase tracking-wider"></p>
+     </div>
+    </div>
+    <div id="profile-button" class="flex items-center gap-2 px-3 py-2 rounded-lg neon-border surface-bg hover:opacity-80 cursor-pointer transition-all">
+     <img id="profile-avatar" alt="Profiel" class="w-8 h-8 rounded-full object-cover"> <span id="profile-name" class="text-sm font-bold hidden sm:inline">Speler</span>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap">
+     <button id="theme-toggle" class="p-2 rounded-lg neon-border surface-bg hover:opacity-80" title="Donker/Licht"><i data-lucide="moon" id="theme-icon" style="width:20px;height:20px" class="accent-color"></i></button> <button id="spin-btn" class="p-2 rounded-lg neon-border surface-bg hover:opacity-80" title="Draairad"><i data-lucide="zap" style="width:20px;height:20px" class="accent-color"></i></button> <button id="achievements-btn" class="p-2 rounded-lg neon-border surface-bg hover:opacity-80" title="Achievements"><i data-lucide="shield" style="width:20px;height:20px" class="accent-color"></i></button> <button id="compare-btn" class="p-2 rounded-lg neon-border surface-bg hover:opacity-80" title="Vergelijken"><i data-lucide="swords" style="width:20px;height:20px" class="accent-color"></i></button> <button id="wishlist-btn" class="p-2 rounded-lg neon-border surface-bg hover:opacity-80 relative" title="Verlanglijst"><i data-lucide="flame" style="width:20px;height:20px" class="accent-color"></i><span id="wishlist-count" class="absolute -top-1 -right-1 accent-bg text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span></button> <button id="cart-toggle" class="relative p-2 rounded-lg neon-border neon-glow surface-bg hover:opacity-80"><i data-lucide="backpack" style="width:22px;height:22px" class="accent-color"></i><span id="cart-count" class="absolute -top-1 -right-1 accent-bg text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span></button>
+    </div>
+   </header><!-- Tabs -->
+   <nav class="max-w-7xl mx-auto px-4 flex gap-4 border-b border-[#222] mb-4 overflow-x-auto">
+    <button class="tab-btn tab-active py-2 px-3 text-sm font-bold uppercase" data-tab="shop">🎮 Shop</button> <button class="tab-btn py-2 px-3 text-sm font-bold uppercase text-muted" data-tab="admin">📊 Dashboard</button>
+   </nav><!-- SHOP TAB -->
+   <div id="tab-shop" class="max-w-7xl mx-auto px-4 pb-12">
+    <!-- Daily Deal -->
+    <section data-template-id="deal-section" class="canva-section neon-border rounded-lg p-4 mb-6 surface-bg">
+     <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+       <span class="text-2xl">🔥</span>
+       <h2 data-template-id="deal-title" class="canva-text text-lg font-bold uppercase"></h2>
+      </div>
+      <div id="deal-timer" class="font-bold text-xl accent-color font-mono">
+       00:00:00
+      </div>
+     </div>
+     <div id="deal-product" class="mt-3 flex items-center gap-4">
+      <p class="text-muted text-sm">Laden...</p>
+     </div>
+    </section><!-- PC Rental Button -->
+    <section class="mb-6">
+     <button id="rental-btn" class="w-full neon-border rounded-lg p-4 surface-bg hover:opacity-80 transition-all text-left">
+      <div class="flex items-center gap-2 mb-2">
+       <span class="text-2xl">💻</span>
+       <h2 data-template-id="rental-title" class="canva-text text-lg font-bold uppercase"></h2>
+      </div><p class="text-xs text-muted">Klik voor details →</p></button>
+    </section><!-- Search & Filter -->
+    <section class="mb-6 space-y-3">
+     <div class="flex gap-2 flex-wrap">
+      <input id="search-input" type="text" placeholder="🔍 Zoek producten..." class="flex-1 min-w-[200px] rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"> <select id="filter-platform" class="rounded px-3 py-2 text-sm"> <option value="">Alle Platforms</option> <option value="PC">PC</option> <option value="PlayStation">PlayStation</option> <option value="Xbox">Xbox</option> <option value="Nintendo">Nintendo</option> </select> <select id="filter-genre" class="rounded px-3 py-2 text-sm"> <option value="">Alle Genres</option> <option value="FPS">FPS</option> <option value="RPG">RPG</option> <option value="Racing">Racing</option> <option value="Adventure">Adventure</option> <option value="Sports">Sports</option> </select> <select id="sort-select" class="rounded px-3 py-2 text-sm"> <option value="name">Naam</option> <option value="price-asc">Prijs ↑</option> <option value="price-desc">Prijs ↓</option> <option value="popular">Populariteit</option> </select>
+     </div>
+    </section><!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+     <p id="empty-msg" data-template-id="empty-state" class="canva-text col-span-full text-center py-8 opacity-60"></p>
+    </div><!-- Add Product Form -->
+    <section data-template-id="form-section" class="canva-section neon-border rounded-lg p-5 mt-8 surface-bg">
+     <h2 data-template-id="form-title" class="canva-text text-xl font-bold mb-4 uppercase"></h2>
+     <form id="add-product-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div>
+       <label data-template-id="label-name" class="canva-text block mb-1 text-sm" for="inp-name"></label> <input id="inp-name" type="text" required class="w-full rounded px-3 py-2 text-sm focus:outline-none">
+      </div>
+      <div>
+       <label data-template-id="label-price" class="canva-text block mb-1 text-sm" for="inp-price"></label> <input id="inp-price" type="text" required placeholder="€59.99" class="w-full rounded px-3 py-2 text-sm focus:outline-none">
+      </div>
+      <div>
+       <label data-template-id="label-image" class="canva-text block mb-1 text-sm" for="inp-image"></label> <input id="inp-image" type="url" placeholder="https://..." class="w-full rounded px-3 py-2 text-sm focus:outline-none">
+      </div>
+      <div>
+       <label class="block mb-1 text-sm text-muted" for="inp-platform">Platform</label> <select id="inp-platform" class="w-full rounded px-3 py-2 text-sm"> <option value="PC">PC</option> <option value="PlayStation">PlayStation</option> <option value="Xbox">Xbox</option> <option value="Nintendo">Nintendo</option> </select>
+      </div>
+      <div>
+       <label class="block mb-1 text-sm text-muted" for="inp-genre">Genre</label> <select id="inp-genre" class="w-full rounded px-3 py-2 text-sm"> <option value="FPS">FPS</option> <option value="RPG">RPG</option> <option value="Racing">Racing</option> <option value="Adventure">Adventure</option> <option value="Sports">Sports</option> </select>
+      </div>
+      <div>
+       <label class="block mb-1 text-sm text-muted" for="inp-stock">Voorraad</label> <input id="inp-stock" type="number" min="0" value="10" class="w-full rounded px-3 py-2 text-sm focus:outline-none">
+      </div>
+      <div>
+       <label class="block mb-1 text-sm text-muted" for="inp-badge">Badge</label> <select id="inp-badge" class="w-full rounded px-3 py-2 text-sm"> <option value="">Geen</option> <option value="New">🆕 Nieuw</option> <option value="Sale">🏷️ Sale</option> <option value="Popular">🔥 Populair</option> <option value="Bestseller">⭐ Bestseller</option> </select>
+      </div>
+      <div>
+       <label class="block mb-1 text-sm text-muted" for="inp-sale-price">Sale prijs</label> <input id="inp-sale-price" type="text" placeholder="€39.99" class="w-full rounded px-3 py-2 text-sm focus:outline-none">
+      </div>
+      <div class="sm:col-span-2 lg:col-span-4">
+       <label data-template-id="label-description" class="canva-text block mb-1 text-sm" for="inp-description"></label> <textarea id="inp-description" placeholder="Beschrijving..." class="w-full rounded px-3 py-2 text-sm focus:outline-none resize-none h-16"></textarea>
+      </div>
+      <div class="sm:col-span-2 lg:col-span-4">
+       <button data-template-id="btn-add-product" type="submit" class="canva-button gaming-btn mt-2 px-6 py-2 rounded font-bold uppercase tracking-wider transition-all hover:opacity-80"></button>
+      </div>
+     </form>
+     <p id="form-status" class="mt-2 text-sm hidden"></p>
+    </section>
+   </div><!-- ADMIN TAB -->
+   <div id="tab-admin" class="max-w-7xl mx-auto px-4 pb-12 hidden">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+     <div data-template-id="stat-products" class="canva-card surface-bg neon-border rounded-lg p-4 text-center">
+      <p class="text-3xl font-bold accent-color" id="stat-total-products">0</p>
+      <p data-template-id="stat-products-label" class="canva-text text-sm text-muted uppercase"></p>
+     </div>
+     <div data-template-id="stat-orders" class="canva-card surface-bg neon-border rounded-lg p-4 text-center">
+      <p class="text-3xl font-bold accent-color" id="stat-total-orders">0</p>
+      <p data-template-id="stat-orders-label" class="canva-text text-sm text-muted uppercase"></p>
+     </div>
+     <div data-template-id="stat-revenue" class="canva-card surface-bg neon-border rounded-lg p-4 text-center">
+      <p class="text-3xl font-bold accent-color" id="stat-total-revenue">€0</p>
+      <p data-template-id="stat-revenue-label" class="canva-text text-sm text-muted uppercase"></p>
+     </div>
+     <div data-template-id="stat-bestseller" class="canva-card surface-bg neon-border rounded-lg p-4 text-center">
+      <p class="text-lg font-bold accent-color" id="stat-best-product">-</p>
+      <p data-template-id="stat-bestseller-label" class="canva-text text-sm text-muted uppercase"></p>
+     </div>
+    </div>
+    <div class="surface-bg neon-border rounded-lg p-4">
+     <h3 class="font-bold text-lg mb-3 uppercase">Alle Producten</h3>
+     <div id="admin-product-list" class="space-y-2 max-h-[400px] overflow-y-auto"></div>
+    </div>
+   </div>
+  </div><!-- Settings Panel -->
+  <div id="settings-panel" class="fixed top-0 left-0 h-full w-72 max-w-[85vw] surface-bg neon-border z-50 hidden-panel overflow-y-auto flex flex-col">
+   <div class="flex items-center justify-between p-4 border-b border-[#222]">
+    <h2 data-template-id="settings-title" class="canva-text text-xl font-bold uppercase"></h2><button id="settings-close" class="p-1 hover:opacity-70"><i data-lucide="x" style="width:20px;height:20px" class="accent-color"></i></button>
+   </div>
+   <div class="p-4 space-y-4">
+    <div>
+     <label data-template-id="label-accent" class="canva-text block mb-2 text-sm uppercase" for="accent-picker"></label> <input id="accent-picker" type="color" value="#ff0033" class="w-full h-10 rounded cursor-pointer bg-transparent border border-[#333]">
+    </div>
+    <div class="flex gap-2">
+     <button class="preset-color flex-1 py-2 rounded font-bold text-xs text-black" style="background:#ff0033" data-color="#ff0033">RED</button> <button class="preset-color flex-1 py-2 rounded font-bold text-xs text-black" style="background:#00aaff" data-color="#00aaff">BLUE</button> <button class="preset-color flex-1 py-2 rounded font-bold text-xs text-black" style="background:#00ff88" data-color="#00ff88">GREEN</button> <button class="preset-color flex-1 py-2 rounded font-bold text-xs text-black" style="background:#a855f7" data-color="#a855f7">PURPLE</button>
+    </div>
+    <div class="border-t border-[#222] pt-4">
+     <h3 class="text-xs font-bold uppercase mb-3">📋 Beschikbare Kortingscodes</h3>
+     <div id="codes-list" class="space-y-2 text-xs"></div>
+    </div>
+   </div>
+  </div>
+  <div id="settings-overlay" class="fixed inset-0 bg-black/60 z-40 hidden"></div><!-- Player Profile Modal -->
+  <div id="profile-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+   <div class="surface-bg neon-border rounded-lg w-full max-w-sm max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between p-4 border-b border-[#222]">
+     <h2 class="text-xl font-bold uppercase neon-text">🎮 Spelersprofiel</h2><button id="profile-close" class="p-1 hover:opacity-70"><i data-lucide="x" style="width:20px;height:20px" class="accent-color"></i></button>
+    </div>
+    <div class="p-4">
+     <form id="profile-form" class="space-y-4">
+      <div class="text-center">
+       <img id="profile-modal-avatar" alt="Avatar" class="w-24 h-24 rounded-full mx-auto object-cover mb-2 neon-border">
+      </div>
+      <div>
+       <label data-template-id="profile-name-label" class="canva-text block mb-2 text-sm font-bold" for="profile-name-input"></label> <input id="profile-name-input" type="text" maxlength="20" required class="w-full rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--accent)]" placeholder="Kies je naam">
+      </div>
+      <div>
+       <label class="block mb-2 text-sm font-bold">Avatar</label>
+       <div class="grid grid-cols-3 gap-2" id="avatar-options"><img data-template-id="avatar-1" class="hidden"> <img data-template-id="avatar-2" class="hidden"> <img data-template-id="avatar-3" class="hidden"> <img data-template-id="avatar-4" class="hidden"> <img data-template-id="avatar-5" class="hidden"> <img data-template-id="avatar-6" class="hidden">
+       </div>
+      </div>
+      <div>
+       <label class="block mb-2 text-sm font-bold" for="profile-custom-url">Of plak je eigen foto URL</label> <input id="profile-custom-url" type="url" placeholder="https://..." class="w-full rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+      </div><button type="submit" data-template-id="profile-save-btn" class="canva-button w-full py-2 rounded font-bold uppercase gaming-btn hover:opacity-80"></button> <button type="button" id="profile-logout-btn" class="w-full py-2 rounded font-bold uppercase border border-red-500 text-red-500 hover:opacity-80 text-sm">Uitloggen</button>
+     </form>
+    </div>
+   </div>
+  </div><!-- Cart Panel -->
+  <div id="cart-panel" class="fixed top-0 right-0 h-full w-96 max-w-[90vw] surface-bg neon-border z-50 hidden-panel overflow-y-auto flex flex-col">
+   <div class="flex items-center justify-between p-4 border-b border-[#222]">
+    <h2 data-template-id="cart-title" class="canva-text text-xl font-bold uppercase"></h2><button id="cart-close" class="p-1 hover:opacity-70"><i data-lucide="x" style="width:20px;height:20px" class="accent-color"></i></button>
+   </div>
+   <div id="cart-items" class="flex-1 p-4 space-y-3 overflow-y-auto"></div>
+   <div class="p-4 border-t border-[#222] space-y-3">
+    <div class="flex gap-2">
+     <input id="discount-input" type="text" placeholder="Kortingscode" class="flex-1 rounded px-3 py-2 text-sm focus:outline-none"> <button id="apply-discount" class="px-3 py-2 rounded accent-bg text-black font-bold text-sm gaming-btn">Toepassen</button>
+    </div>
+    <p id="discount-msg" class="text-xs hidden"></p>
+    <div class="text-sm text-muted space-y-1">
+     <div class="flex justify-between"><span>Subtotaal</span><span id="cart-subtotal">€0.00</span>
+     </div>
+     <div class="flex justify-between"><span>Korting</span><span id="cart-discount">-€0.00</span>
+     </div>
+     <div class="flex justify-between"><span>Verzendkosten</span><span id="cart-shipping">€0.00</span>
+     </div>
+     <div class="flex justify-between"><span>Geschatte levertijd</span><span id="cart-delivery">2-4 werkdagen</span>
+     </div>
+    </div>
+    <div class="flex justify-between items-center pt-2 border-t border-[#222]">
+     <span data-template-id="cart-total-label" class="canva-text font-bold uppercase"></span> <span id="cart-total" class="accent-color font-bold text-xl">€0.00</span>
+    </div><button id="checkout-btn" class="w-full py-3 rounded font-bold uppercase tracking-wider accent-bg text-black hover:opacity-80 gaming-btn">Bestellen</button>
+   </div>
+  </div>
+  <div id="cart-overlay" class="fixed inset-0 bg-black/60 z-40 hidden"></div><!-- Chatbot -->
+  <div id="chatbot-btn" class="fixed bottom-6 right-6 w-14 h-14 rounded-full neon-glow surface-bg neon-border cursor-pointer flex items-center justify-center z-30 hover:opacity-80 transition-opacity"><i data-lucide="message-circle" style="width:24px;height:24px" class="accent-color"></i>
+  </div>
+  <div id="chatbot-panel" class="fixed bottom-6 right-6 w-80 max-w-[90vw] h-96 max-h-[70vh] surface-bg neon-border rounded-lg z-30 hidden flex flex-col">
+   <div class="flex items-center justify-between p-3 border-b border-[#222]">
+    <h3 class="font-bold text-sm uppercase neon-text">🤖 Shop Assistent</h3><button id="chatbot-close" class="p-1 hover:opacity-70"><i data-lucide="x" style="width:18px;height:18px" class="accent-color"></i></button>
+   </div>
+   <div id="chatbot-messages" class="flex-1 p-3 overflow-y-auto space-y-2 text-sm"></div>
+   <div class="p-3 border-t border-[#222] flex gap-2"><input id="chatbot-input" type="text" placeholder="Stel een vraag..." class="flex-1 rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"><button id="chatbot-send" class="px-3 py-1 rounded accent-bg text-black font-bold text-xs gaming-btn hover:opacity-80"><i data-lucide="send" style="width:14px;height:14px"></i></button>
+   </div>
+  </div><!-- Wishlist Modal -->
+  <div id="wishlist-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+   <div class="surface-bg neon-border rounded-lg w-full max-w-lg max-h-[80vh] overflow-y-auto">
+    <div class="flex items-center justify-between p-4 border-b border-[#222]">
+     <h2 class="text-xl font-bold uppercase">❤️ Verlanglijst</h2><button onclick="document.getElementById('wishlist-modal').classList.add('hidden')" class="p-1 hover:opacity-70"><i data-lucide="x" style="width:20px;height:20px" class="accent-color"></i></button>
+    </div>
+    <div id="wishlist-items" class="p-4 space-y-2"></div>
+   </div>
+  </div><!-- Spin Wheel Modal -->
+  <div id="spin-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+   <div class="surface-bg neon-border rounded-lg p-6 text-center max-w-sm w-full">
+    <h2 class="text-2xl font-bold uppercase mb-4 neon-text">🎁 Draairad</h2>
+    <div class="relative w-48 h-48 mx-auto mb-4">
+     <canvas id="wheel-canvas" width="192" height="192" class="spin-wheel rounded-full"></canvas>
+     <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1 text-2xl">
+      ▼
+     </div>
+    </div>
+    <p id="spin-result" class="text-lg font-bold mb-3 h-8"></p><button id="do-spin" class="px-6 py-2 rounded font-bold accent-bg text-black gaming-btn uppercase">Draai!</button> <button onclick="document.getElementById('spin-modal').classList.add('hidden')" class="block mx-auto mt-3 text-sm text-muted hover:opacity-70">Sluiten</button>
+   </div>
+  </div><!-- Achievements Modal -->
+  <div id="achievements-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+   <div class="surface-bg neon-border rounded-lg w-full max-w-md max-h-[80vh] overflow-y-auto">
+    <div class="flex items-center justify-between p-4 border-b border-[#222]">
+     <h2 class="text-xl font-bold uppercase">🏆 Achievements</h2><button onclick="document.getElementById('achievements-modal').classList.add('hidden')" class="p-1 hover:opacity-70"><i data-lucide="x" style="width:20px;height:20px" class="accent-color"></i></button>
+    </div>
+    <div class="p-4">
+     <div class="mb-4">
+      <div class="flex justify-between text-sm mb-1"><span id="level-name" class="font-bold accent-color">Bronze</span><span id="xp-display">0 / 100 XP</span>
+      </div>
+      <div class="w-full h-3 rounded-full bg-[#222] overflow-hidden">
+       <div id="xp-bar" class="h-full accent-bg transition-all" style="width:0%"></div>
+      </div>
+     </div>
+     <div id="achievements-list" class="space-y-2"></div>
+    </div>
+   </div>
+  </div><!-- Compare Modal -->
+  <div id="compare-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+   <div class="surface-bg neon-border rounded-lg w-full max-w-3xl max-h-[80vh] overflow-y-auto">
+    <div class="flex items-center justify-between p-4 border-b border-[#222]">
+     <h2 class="text-xl font-bold uppercase">🔍 Vergelijken</h2><button onclick="document.getElementById('compare-modal').classList.add('hidden')" class="p-1 hover:opacity-70"><i data-lucide="x" style="width:20px;height:20px" class="accent-color"></i></button>
+    </div>
+    <div id="compare-content" class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+    <p id="compare-empty" class="p-4 text-center text-muted text-sm">Selecteer producten om te vergelijken (max 3)</p>
+   </div>
+  </div><!-- Checkout Modal -->
+  <div id="checkout-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+   <div class="surface-bg neon-border rounded-lg w-full max-w-md max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between p-4 border-b border-[#222]">
+     <h2 data-template-id="checkout-title" class="canva-text text-xl font-bold uppercase"></h2><button id="checkout-close" class="p-1 hover:opacity-70"><i data-lucide="x" style="width:20px;height:20px" class="accent-color"></i></button>
+    </div>
+    <div class="p-4">
+     <form id="checkout-form" class="space-y-3">
+      <div><label data-template-id="checkout-name-label" class="canva-text block mb-1 text-sm" for="checkout-name"></label><input id="checkout-name" type="text" required class="w-full rounded px-3 py-2 text-sm focus:outline-none">
+      </div>
+      <div><label data-template-id="checkout-address-label" class="canva-text block mb-1 text-sm" for="checkout-address"></label><input id="checkout-address" type="text" required class="w-full rounded px-3 py-2 text-sm focus:outline-none">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+       <div><label data-template-id="checkout-city-label" class="canva-text block mb-1 text-sm" for="checkout-city"></label><input id="checkout-city" type="text" required class="w-full rounded px-3 py-2 text-sm focus:outline-none">
+       </div>
+       <div><label data-template-id="checkout-postal-label" class="canva-text block mb-1 text-sm" for="checkout-postal"></label><input id="checkout-postal" type="text" required class="w-full rounded px-3 py-2 text-sm focus:outline-none">
+       </div>
+      </div><button type="submit" data-template-id="checkout-confirm-btn" class="canva-button w-full mt-3 py-2 rounded font-bold uppercase gaming-btn hover:opacity-80"></button>
+     </form>
+     <p id="checkout-status" class="mt-3 text-sm hidden"></p>
+    </div>
+   </div>
+  </div><!-- Lootbox Animation -->
+  <div id="lootbox-overlay" class="fixed inset-0 bg-black/90 z-[60] hidden flex items-center justify-center">
+   <div id="lootbox-box" class="text-center">
+    <div class="text-8xl animate-bounce mb-4">
+     📦
+    </div>
+    <p class="text-2xl font-bold neon-text uppercase">Bestelling Verwerkt!</p>
+    <p class="text-muted mt-2">+50 XP verdiend! 🎮</p>
+   </div>
+  </div><!-- PC Rental Modal -->
+  <div id="rental-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+   <div class="surface-bg neon-border rounded-lg w-full max-w-2xl max-h-[85vh] overflow-y-auto">
+    <div class="flex items-center justify-between p-4 border-b border-[#222]">
+     <h2 class="text-xl font-bold uppercase neon-text">💻 PC Verhuren</h2><button id="rental-close" class="p-1 hover:opacity-70"><i data-lucide="x" style="width:20px;height:20px" class="accent-color"></i></button>
+    </div>
+    <div class="p-4 space-y-4">
+     <img data-template-id="rental-image" id="rental-image" alt="Gaming PC Setup" class="canva-image w-full h-64 object-cover rounded-lg neon-border">
+     <div>
+      <h3 data-template-id="rental-description" class="canva-text text-lg font-bold mb-2"></h3>
+      <p class="text-sm text-muted mb-4">Professionele gaming setup met RGB-verlichting, high-end hardware en ultrasnelle internetverbinding. Perfect voor tournaments en intense gaming sessions!</p>
+     </div>
+     <div class="space-y-2">
+      <div class="flex justify-between items-center">
+       <span class="font-bold">Prijs per uur</span> <span class="text-2xl font-bold accent-color">€15</span>
+      </div>
+      <div class="flex justify-between items-center text-sm text-muted">
+       <span>Minimum rental: 1 uur</span> <span>Max: 8 uur/dag</span>
+      </div>
+     </div>
+     <div class="bg-[#1a1a1a] rounded-lg p-3 text-sm space-y-1 text-muted">
+      <p>✓ RTX 4090 Graphics Card</p>
+      <p>✓ Intel i9 Processor</p>
+      <p>✓ 32GB RAM</p>
+      <p>✓ 1TB SSD Storage</p>
+      <p>✓ 240Hz Monitor Setup</p>
+      <p>✓ Gaming Peripherals Included</p>
+     </div>
+     <form id="rental-form" class="space-y-3 mt-4">
+      <div>
+       <label class="block mb-1 text-sm font-bold text-muted" for="rental-name">Naam</label> <input id="rental-name" type="text" required class="w-full rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+      </div>
+      <div>
+       <label class="block mb-1 text-sm font-bold text-muted" for="rental-email">E-mail</label> <input id="rental-email" type="email" required class="w-full rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+      </div>
+      <div>
+       <label class="block mb-1 text-sm font-bold text-muted" for="rental-datetime">Gewenste Datum &amp; Tijd</label> <input id="rental-datetime" type="datetime-local" required class="w-full rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--accent)]">
+      </div><button type="submit" class="w-full py-3 rounded font-bold uppercase tracking-wider accent-bg text-black hover:opacity-80 gaming-btn">Reserveren</button>
+     </form>
+     <p id="rental-status" class="mt-3 text-sm hidden"></p>
+    </div>
+   </div>
+  </div>
+  <script src="/_sdk/719055fef2a85d14.editing_sdk.js" integrity="sha512-kFqrdGgIiTOsu307feB5Cy3JVP9IayftsmCIZ0csxYBGuBmJQPhyvcnmKR8F0fTW97h5s1gAvz3SumI8zJ6OxQ=="></script>
+  <script>
+
+
+    // State
+    let products = [];
+    let cart = [];
+    let wishlist = JSON.parse(localStorage.getItem('rog_wishlist') || '[]');
+    let compareList = [];
+    let xp = parseInt(localStorage.getItem('rog_xp') || '0');
+    let achievements = JSON.parse(localStorage.getItem('rog_achievements') || '{}');
+    let discountPercent = 0;
+    let orderCount = parseInt(localStorage.getItem('rog_orders') || '0');
+    let totalRevenue = parseFloat(localStorage.getItem('rog_revenue') || '0');
+
+    const DISCOUNT_CODES = { 'GAME10': 10, 'NEON20': 20, 'GAMER5': 5, 'MEGA25': 25, 'SUMMER15': 15, 'NEWGAMER30': 30, 'ELITE40': 40, 'FLASH5': 5 };
+    const LEVELS = [{name:'Bronze',min:0},{name:'Silver',min:100},{name:'Gold',min:300},{name:'Diamond',min:700}];
+    const ACHIEVEMENTS_DEF = [
+      {id:'first_order',icon:'🏆',name:'Eerste Bestelling',desc:'Plaats je eerste bestelling',need:1,type:'orders'},
+      {id:'spent_100',icon:'💎',name:'€100 Uitgegeven',desc:'Besteed €100 in totaal',need:100,type:'revenue'},
+      {id:'bought_10',icon:'⚡',name:'10 Producten',desc:'Koop 10 producten',need:10,type:'orders'},
+      {id:'wishlist_5',icon:'❤️',name:'Wishlist Fan',desc:'5 items op verlanglijst',need:5,type:'wishlist'},
+      {id:'spinner',icon:'🎰',name:'Geluksvogel',desc:'Gebruik het draairad',need:1,type:'spin'},
+    ];
+
+    // Particles
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    for (let i = 0; i < 50; i++) particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-0.5)*0.5,vy:(Math.random()-0.5)*0.5,r:Math.random()*2+1});
+    function animateParticles() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if(p.x<0||p.x>canvas.width) p.vx*=-1;
+        if(p.y<0||p.y>canvas.height) p.vy*=-1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle = accent + '44'; ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Theme
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      document.getElementById('theme-icon').setAttribute('data-lucide', isLight ? 'sun' : 'moon');
+      lucide.createIcons();
+    });
+
+    // Accent
+    function setAccent(c) { document.documentElement.style.setProperty('--accent',c); document.getElementById('accent-picker').value=c; }
+    document.getElementById('accent-picker').addEventListener('input',e=>setAccent(e.target.value));
+    document.querySelectorAll('.preset-color').forEach(b=>b.addEventListener('click',()=>setAccent(b.dataset.color)));
+
+    // Render discount codes list
+    function renderDiscountCodes(){
+      const list=document.getElementById('codes-list');
+      list.innerHTML='';
+      Object.entries(DISCOUNT_CODES).forEach(([code,discount])=>{
+        const row=document.createElement('div');
+        row.className='flex justify-between items-center p-2 rounded neon-border surface-bg';
+        row.innerHTML=`<span class="font-bold accent-color">${code}</span><span class="text-green-400">+${discount}%</span>`;
+        list.appendChild(row);
+      });
+    }
+    renderDiscountCodes();
+
+    // Panels
+    const settingsPanel=document.getElementById('settings-panel'),settingsOverlay=document.getElementById('settings-overlay');
+    const cartPanel=document.getElementById('cart-panel'),cartOverlay=document.getElementById('cart-overlay');
+    document.getElementById('settings-toggle').addEventListener('click',()=>{settingsPanel.classList.remove('hidden-panel');settingsOverlay.classList.remove('hidden');});
+    document.getElementById('settings-close').addEventListener('click',()=>{settingsPanel.classList.add('hidden-panel');settingsOverlay.classList.add('hidden');});
+    settingsOverlay.addEventListener('click',()=>{settingsPanel.classList.add('hidden-panel');settingsOverlay.classList.add('hidden');});
+    document.getElementById('cart-toggle').addEventListener('click',()=>{cartPanel.classList.remove('hidden-panel');cartOverlay.classList.remove('hidden');});
+    document.getElementById('cart-close').addEventListener('click',()=>{cartPanel.classList.add('hidden-panel');cartOverlay.classList.add('hidden');});
+    cartOverlay.addEventListener('click',()=>{cartPanel.classList.add('hidden-panel');cartOverlay.classList.add('hidden');});
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('tab-active');b.classList.add('text-muted');});
+        btn.classList.add('tab-active');btn.classList.remove('text-muted');
+        document.getElementById('tab-shop').classList.toggle('hidden',btn.dataset.tab!=='shop');
+        document.getElementById('tab-admin').classList.toggle('hidden',btn.dataset.tab!=='admin');
+        if(btn.dataset.tab==='admin') renderAdmin();
+      });
+    });
+
+    // Search/Filter
+    const searchInput=document.getElementById('search-input'),filterPlatform=document.getElementById('filter-platform'),filterGenre=document.getElementById('filter-genre'),sortSelect=document.getElementById('sort-select');
+    [searchInput,filterPlatform,filterGenre,sortSelect].forEach(el=>el.addEventListener('input',renderProducts));
+    sortSelect.addEventListener('change',renderProducts);
+
+    function getFilteredProducts(){
+      let filtered=[...products];
+      const q=searchInput.value.toLowerCase();
+      if(q) filtered=filtered.filter(p=>p.name.toLowerCase().includes(q)||p.description?.toLowerCase().includes(q));
+      const plat=filterPlatform.value;
+      if(plat) filtered=filtered.filter(p=>p.platform===plat);
+      const genre=filterGenre.value;
+      if(genre) filtered=filtered.filter(p=>p.genre===genre);
+      const sort=sortSelect.value;
+      if(sort==='name') filtered.sort((a,b)=>a.name.localeCompare(b.name));
+      else if(sort==='price-asc') filtered.sort((a,b)=>parsePrice(a.price)-parsePrice(b.price));
+      else if(sort==='price-desc') filtered.sort((a,b)=>parsePrice(b.price)-parsePrice(a.price));
+      else if(sort==='popular') filtered.sort((a,b)=>(b.popular?1:0)-(a.popular?1:0)||(b.rating||0)-(a.rating||0));
+      return filtered;
+    }
+
+    function parsePrice(s){return parseFloat(String(s).replace(/[^0-9.,]/g,'').replace(',','.'))||0;}
+
+    // Render products
+    const grid=document.getElementById('product-grid');
+    const emptyMsg=document.getElementById('empty-msg');
+
+    function renderProducts(){
+      const filtered=getFilteredProducts();
+      const existing=new Map([...grid.querySelectorAll('[data-pid]')].map(el=>[el.dataset.pid,el]));
+      if(!filtered.length) emptyMsg.classList.remove('hidden'); else emptyMsg.classList.add('hidden');
+      const fragment=document.createDocumentFragment();
+      filtered.forEach(p=>{
+        if(existing.has(p.__backendId)){
+          updateCard(existing.get(p.__backendId),p);
+          fragment.appendChild(existing.get(p.__backendId));
+          existing.delete(p.__backendId);
+        } else {
+          fragment.appendChild(createCard(p));
+        }
+      });
+      existing.forEach(el=>el.remove());
+      // Remove remaining product cards
+      [...grid.querySelectorAll('[data-pid]')].forEach(el=>el.remove());
+      grid.appendChild(fragment);
+      lucide.createIcons();
+    }
+
+    function createCard(p){
+      const card=document.createElement('div');
+      card.dataset.pid=p.__backendId;
+      card.className='product-card neon-border rounded-lg overflow-hidden surface-bg';
+      updateCard(card,p);
+      return card;
+    }
+
+    function updateCard(card,p){
+      const inWishlist=wishlist.includes(p.__backendId);
+      const inCompare=compareList.includes(p.__backendId);
+      const stars='★'.repeat(Math.round(p.rating||0))+'☆'.repeat(5-Math.round(p.rating||0));
+      const badgeHtml=p.badge?`<span class="badge badge-${p.badge.toLowerCase()}">${p.badge}</span>`:'';
+      const saleHtml=p.sale_price?`<span class="line-through text-muted text-sm">${p.price}</span> <span class="accent-color font-bold text-lg">${p.sale_price}</span>`:`<span class="accent-color font-bold text-lg">${p.price}</span>`;
+      const stockHtml=p.stock!==undefined&&p.stock!==null?p.stock<=5&&p.stock>0?`<span class="text-orange-400 text-xs">Nog ${p.stock} op voorraad</span>`:p.stock===0?`<span class="text-red-400 text-xs">Uitverkocht</span>`:'':'';
+
+      card.innerHTML=`
+        <div class="relative w-full h-44 bg-[#1a1a1a] flex items-center justify-center overflow-hidden">
+          ${p.image_url?`<img src="${p.image_url}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy">`:`<span class="text-4xl opacity-30">🎮</span>`}
+          <div class="absolute top-2 left-2 flex gap-1">${badgeHtml}</div>
+          <button class="wishlist-toggle absolute top-2 right-2 p-1 rounded-full ${inWishlist?'text-red-500':'text-white/50'} hover:scale-110 transition-transform"><i data-lucide="heart" style="width:18px;height:18px;${inWishlist?'fill:currentColor':''}"></i></button>
+        </div>
+        <div class="p-3">
+          <h3 class="font-bold text-sm truncate">${p.name}</h3>
+          <div class="flex items-center gap-1 mt-1"><span class="text-xs star">${stars}</span><span class="text-xs text-muted">(${p.review_count||0})</span></div>
+          <div class="mt-1">${saleHtml}</div>
+          ${p.platform?`<span class="text-xs text-muted">${p.platform} • ${p.genre||''}</span>`:''}
+          ${stockHtml?`<div class="mt-1">${stockHtml}</div>`:''}
+          <div class="flex gap-1 mt-3">
+            <button class="add-cart-btn flex-1 py-1.5 rounded font-bold text-xs uppercase accent-bg text-black gaming-btn hover:opacity-80" ${p.stock===0?'disabled style="opacity:0.4"':''}>🛒 Koop</button>
+            <button class="compare-toggle p-1.5 rounded border border-[#333] hover:border-current text-xs ${inCompare?'accent-color neon-border':'text-muted'}" title="Vergelijken"><i data-lucide="git-compare" style="width:14px;height:14px"></i></button>
+            <button class="delete-btn p-1.5 rounded border border-[#333] hover:border-red-500 text-xs" title="Verwijderen"><i data-lucide="trash-2" style="width:14px;height:14px;color:#666"></i></button>
+          </div>
+        </div>`;
+
+      card.querySelector('.add-cart-btn').addEventListener('click',()=>{if(p.stock!==0)addToCart(p);});
+      card.querySelector('.delete-btn').addEventListener('click',async()=>{card.style.opacity='0.4';await window.dataSdk.delete(p);});
+      card.querySelector('.wishlist-toggle').addEventListener('click',()=>toggleWishlist(p.__backendId));
+      card.querySelector('.compare-toggle').addEventListener('click',()=>toggleCompare(p.__backendId));
+    }
+
+    // Cart
+    function addToCart(p){
+      const existing=cart.find(c=>c.id===p.__backendId);
+      if(existing){existing.qty++;}else{cart.push({id:p.__backendId,name:p.name,price:p.sale_price||p.price,qty:1});}
+      renderCart();
+      playBuySound();
+    }
+
+    function renderCart(){
+      document.getElementById('cart-count').textContent=cart.reduce((s,c)=>s+c.qty,0);
+      const el=document.getElementById('cart-items');
+      el.innerHTML='';
+      let subtotal=0;
+      cart.forEach((item,i)=>{
+        const price=parsePrice(item.price);
+        subtotal+=price*item.qty;
+        const row=document.createElement('div');
+        row.className='flex justify-between items-center py-2 border-b border-[#222] gap-2';
+        row.innerHTML=`<div class="flex-1 min-w-0"><p class="text-sm font-bold truncate">${item.name}</p><p class="text-xs text-muted">${item.price} × ${item.qty}</p></div><div class="flex items-center gap-1"><button class="qty-minus w-6 h-6 rounded border border-[#333] text-xs hover:border-current">-</button><span class="text-sm w-6 text-center">${item.qty}</span><button class="qty-plus w-6 h-6 rounded border border-[#333] text-xs hover:border-current">+</button><button class="remove-item ml-1 hover:opacity-70"><i data-lucide="x" style="width:14px;height:14px;color:#666"></i></button></div>`;
+        row.querySelector('.qty-minus').addEventListener('click',()=>{if(item.qty>1)item.qty--;else cart.splice(i,1);renderCart();});
+        row.querySelector('.qty-plus').addEventListener('click',()=>{item.qty++;renderCart();});
+        row.querySelector('.remove-item').addEventListener('click',()=>{cart.splice(i,1);renderCart();});
+        el.appendChild(row);
+      });
+      const discountAmt=subtotal*(discountPercent/100);
+      const shipping=subtotal>50?0:subtotal>0?4.95:0;
+      const total=subtotal-discountAmt+shipping;
+      document.getElementById('cart-subtotal').textContent='€'+subtotal.toFixed(2);
+      document.getElementById('cart-discount').textContent='-€'+discountAmt.toFixed(2);
+      document.getElementById('cart-shipping').textContent=shipping===0&&subtotal>0?'Gratis':'€'+shipping.toFixed(2);
+      document.getElementById('cart-delivery').textContent=subtotal>100?'1-2 werkdagen':'2-4 werkdagen';
+      document.getElementById('cart-total').textContent='€'+total.toFixed(2);
+      lucide.createIcons();
+    }
+
+    // Discount
+    document.getElementById('apply-discount').addEventListener('click',()=>{
+      const code=document.getElementById('discount-input').value.trim().toUpperCase();
+      const msg=document.getElementById('discount-msg');
+      if(DISCOUNT_CODES[code]){
+        discountPercent=DISCOUNT_CODES[code];
+        msg.textContent=`✅ ${discountPercent}% korting toegepast!`;msg.className='text-xs text-green-400';msg.classList.remove('hidden');
+        renderCart();
+      } else {
+        msg.textContent='❌ Ongeldige code';msg.className='text-xs text-red-400';msg.classList.remove('hidden');
+      }
+    });
+
+    // Wishlist
+    function toggleWishlist(id){
+      const idx=wishlist.indexOf(id);
+      if(idx>-1)wishlist.splice(idx,1);else wishlist.push(id);
+      localStorage.setItem('rog_wishlist',JSON.stringify(wishlist));
+      updateWishlistCount();
+      renderProducts();
+      checkAchievement('wishlist_5','wishlist',wishlist.length);
+    }
+    function updateWishlistCount(){
+      const el=document.getElementById('wishlist-count');
+      el.textContent=wishlist.length;
+      el.classList.toggle('hidden',wishlist.length===0);
+    }
+    updateWishlistCount();
+
+    document.getElementById('wishlist-btn').addEventListener('click',()=>{
+      const modal=document.getElementById('wishlist-modal');
+      const container=document.getElementById('wishlist-items');
+      container.innerHTML='';
+      if(!wishlist.length){container.innerHTML='<p class="text-muted text-sm text-center">Geen items</p>';}
+      wishlist.forEach(id=>{
+        const p=products.find(x=>x.__backendId===id);
+        if(!p)return;
+        const row=document.createElement('div');
+        row.className='flex justify-between items-center py-2 border-b border-[#222]';
+        row.innerHTML=`<span class="text-sm font-bold">${p.name}</span><span class="accent-color text-sm">${p.sale_price||p.price}</span>`;
+        container.appendChild(row);
+      });
+      modal.classList.remove('hidden');
+    });
+
+    // Compare
+    function toggleCompare(id){
+      const idx=compareList.indexOf(id);
+      if(idx>-1)compareList.splice(idx,1);
+      else if(compareList.length<3)compareList.push(id);
+      renderProducts();
+    }
+    document.getElementById('compare-btn').addEventListener('click',()=>{
+      const modal=document.getElementById('compare-modal');
+      const content=document.getElementById('compare-content');
+      const empty=document.getElementById('compare-empty');
+      content.innerHTML='';
+      if(!compareList.length){empty.classList.remove('hidden');} else {
+        empty.classList.add('hidden');
+        compareList.forEach(id=>{
+          const p=products.find(x=>x.__backendId===id);
+          if(!p)return;
+          const col=document.createElement('div');
+          col.className='surface-bg neon-border rounded-lg p-3 text-center';
+          col.innerHTML=`<h4 class="font-bold text-sm mb-2">${p.name}</h4><p class="accent-color font-bold">${p.sale_price||p.price}</p><p class="text-xs text-muted mt-1">${p.platform||'-'} • ${p.genre||'-'}</p><p class="text-xs mt-1 star">${'★'.repeat(Math.round(p.rating||0))}${'☆'.repeat(5-Math.round(p.rating||0))}</p><p class="text-xs text-muted mt-1">Voorraad: ${p.stock??'-'}</p>`;
+          content.appendChild(col);
+        });
+      }
+      modal.classList.remove('hidden');
+    });
+
+    // Daily Deal Timer
+    function updateDealTimer(){
+      const now=new Date();
+      const end=new Date(now);end.setHours(23,59,59,999);
+      const diff=end-now;
+      const h=String(Math.floor(diff/3600000)).padStart(2,'0');
+      const m=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+      const s=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+      document.getElementById('deal-timer').textContent=`${h}:${m}:${s}`;
+    }
+    setInterval(updateDealTimer,1000);updateDealTimer();
+
+    function renderDeal(){
+      const el=document.getElementById('deal-product');
+      if(!products.length){el.innerHTML='<p class="text-muted text-sm">Geen producten beschikbaar</p>';return;}
+      const idx=new Date().getDate()%products.length;
+      const p=products[idx];
+      el.innerHTML=`<div class="flex items-center gap-3"><div class="w-16 h-16 rounded overflow-hidden bg-[#1a1a1a] flex-shrink-0">${p.image_url?`<img src="${p.image_url}" class="w-full h-full object-cover">`:'<span class="flex items-center justify-center h-full text-2xl">🎮</span>'}</div><div><p class="font-bold">${p.name}</p><p class="text-sm"><span class="line-through text-muted">${p.price}</span> <span class="accent-color font-bold">-30%</span></p></div></div>`;
+    }
+
+    // Spin Wheel
+    const wheelSegments=['5%','10%','15%','Helaas','10%','25%','Helaas','5%'];
+    const wheelColors=['#ff0033','#00aaff','#00ff88','#333','#ffd700','#a855f7','#333','#ff6600'];
+    function drawWheel(rotation=0){
+      const c=document.getElementById('wheel-canvas');if(!c)return;
+      const wctx=c.getContext('2d');const cx=96,cy=96,r=90;
+      wctx.clearRect(0,0,192,192);
+      const seg=wheelSegments.length;const angle=2*Math.PI/seg;
+      for(let i=0;i<seg;i++){
+        wctx.beginPath();wctx.moveTo(cx,cy);
+        wctx.arc(cx,cy,r,rotation+i*angle,rotation+(i+1)*angle);
+        wctx.fillStyle=wheelColors[i];wctx.fill();
+        wctx.save();wctx.translate(cx,cy);wctx.rotate(rotation+i*angle+angle/2);
+        wctx.fillStyle='#fff';wctx.font='bold 12px Rajdhani';wctx.textAlign='center';
+        wctx.fillText(wheelSegments[i],50,4);wctx.restore();
+      }
+    }
+    drawWheel();
+
+    let spinning=false;
+    let lastSpinDate=localStorage.getItem('rog_last_spin')||null;
+    function canSpin(){
+      const today=new Date().toDateString();
+      return lastSpinDate!==today;
+    }
+    document.getElementById('spin-btn').addEventListener('click',()=>{
+      if(!canSpin()){
+        alert('Je hebt vandaag al gedraaid. Kom morgen terug!');
+        return;
+      }
+      document.getElementById('spin-modal').classList.remove('hidden');
+    });
+    document.getElementById('do-spin').addEventListener('click',()=>{
+      if(spinning)return;spinning=true;
+      const seg=wheelSegments.length;
+      const chosen=Math.floor(Math.random()*seg);
+      const spins=5+Math.random()*3;
+      const targetAngle=spins*2*Math.PI+(2*Math.PI-chosen*(2*Math.PI/seg)-Math.PI/seg);
+      let start=null;const duration=4000;const startAngle=0;
+      function animate(ts){
+        if(!start)start=ts;
+        const progress=Math.min((ts-start)/duration,1);
+        const eased=1-Math.pow(1-progress,4);
+        const currentAngle=startAngle+eased*targetAngle;
+        drawWheel(currentAngle);
+        if(progress<1)requestAnimationFrame(animate);
+        else{
+          spinning=false;
+          lastSpinDate=new Date().toDateString();
+          localStorage.setItem('rog_last_spin',lastSpinDate);
+          const result=wheelSegments[chosen];
+          const resEl=document.getElementById('spin-result');
+          if(result==='Helaas'){resEl.textContent='Helaas, volgende keer beter!';}
+          else{resEl.textContent=`🎉 Je hebt ${result} korting gewonnen! Code: SPIN${result.replace('%','')}`; DISCOUNT_CODES[`SPIN${result.replace('%','')}`]=parseInt(result);}
+          checkAchievement('spinner','spin',1);
+        }
+      }
+      document.getElementById('spin-result').textContent='';
+      requestAnimationFrame(animate);
+    });
+
+    // Achievements & XP
+    function addXP(amount){
+      xp+=amount;localStorage.setItem('rog_xp',xp);
+      updateXPDisplay();
+    }
+    function getLevel(){
+      let lvl=LEVELS[0];
+      for(const l of LEVELS)if(xp>=l.min)lvl=l;
+      return lvl;
+    }
+    function updateXPDisplay(){
+      const lvl=getLevel();
+      const nextLvl=LEVELS[LEVELS.indexOf(lvl)+1];
+      document.getElementById('level-name').textContent=lvl.name;
+      if(nextLvl){
+        const progress=((xp-lvl.min)/(nextLvl.min-lvl.min))*100;
+        document.getElementById('xp-bar').style.width=Math.min(progress,100)+'%';
+        document.getElementById('xp-display').textContent=`${xp} / ${nextLvl.min} XP`;
+      }else{
+        document.getElementById('xp-bar').style.width='100%';
+        document.getElementById('xp-display').textContent=`${xp} XP (MAX)`;
+      }
+    }
+    function checkAchievement(id,type,value){
+      const def=ACHIEVEMENTS_DEF.find(a=>a.id===id);
+      if(!def||achievements[id])return;
+      if(value>=def.need){achievements[id]=true;localStorage.setItem('rog_achievements',JSON.stringify(achievements));addXP(50);}
+    }
+    function renderAchievements(){
+      const list=document.getElementById('achievements-list');
+      list.innerHTML='';
+      ACHIEVEMENTS_DEF.forEach(a=>{
+        const unlocked=achievements[a.id];
+        const row=document.createElement('div');
+        row.className=`flex items-center gap-3 p-2 rounded ${unlocked?'neon-border surface-bg':'opacity-50'}`;
+        row.innerHTML=`<span class="text-2xl">${a.icon}</span><div><p class="font-bold text-sm">${a.name}</p><p class="text-xs text-muted">${a.desc}</p></div>${unlocked?'<span class="ml-auto text-green-400 text-xs font-bold">✓</span>':''}`;
+        list.appendChild(row);
+      });
+      updateXPDisplay();
+    }
+    document.getElementById('achievements-btn').addEventListener('click',()=>{renderAchievements();document.getElementById('achievements-modal').classList.remove('hidden');});
+
+    // Checkout
+    document.getElementById('checkout-btn').addEventListener('click',()=>{
+      if(!cart.length)return;
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    });
+    document.getElementById('checkout-close').addEventListener('click',()=>document.getElementById('checkout-modal').classList.add('hidden'));
+    document.getElementById('checkout-form').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const btn=e.target.querySelector('button[type="submit"]');
+      btn.disabled=true;btn.style.opacity='0.5';
+      document.getElementById('checkout-status').textContent='Bestelling wordt verwerkt...';
+      document.getElementById('checkout-status').className='mt-3 text-sm text-green-400';
+      document.getElementById('checkout-status').classList.remove('hidden');
+      setTimeout(()=>{
+        const subtotal=cart.reduce((s,c)=>s+parsePrice(c.price)*c.qty,0);
+        orderCount++;totalRevenue+=subtotal;
+        localStorage.setItem('rog_orders',orderCount);
+        localStorage.setItem('rog_revenue',totalRevenue);
+        addXP(50);
+        checkAchievement('first_order','orders',orderCount);
+        checkAchievement('spent_100','revenue',totalRevenue);
+        checkAchievement('bought_10','orders',orderCount);
+        cart=[];renderCart();
+        document.getElementById('checkout-modal').classList.add('hidden');
+        cartPanel.classList.add('hidden-panel');cartOverlay.classList.add('hidden');
+        btn.disabled=false;btn.style.opacity='1';
+        e.target.reset();
+        // Lootbox
+        const lb=document.getElementById('lootbox-overlay');
+        lb.classList.remove('hidden');
+        setTimeout(()=>lb.classList.add('hidden'),3000);
+      },1500);
+    });
+
+    // Admin
+    function renderAdmin(){
+      document.getElementById('stat-total-products').textContent=products.length;
+      document.getElementById('stat-total-orders').textContent=orderCount;
+      document.getElementById('stat-total-revenue').textContent='€'+totalRevenue.toFixed(2);
+      const best=products.length?products.reduce((a,b)=>(b.rating||0)>(a.rating||0)?b:a):null;
+      document.getElementById('stat-best-product').textContent=best?best.name:'-';
+      const list=document.getElementById('admin-product-list');
+      list.innerHTML='';
+      products.forEach(p=>{
+        const row=document.createElement('div');
+        row.className='flex justify-between items-center py-2 border-b border-[#222] text-sm';
+        row.innerHTML=`<span class="font-bold">${p.name}</span><span class="text-muted">${p.platform||''} • ${p.price} • Voorraad: ${p.stock??'?'}</span>`;
+        list.appendChild(row);
+      });
+    }
+
+    // Audio
+    let audioCtx=null;
+    function initAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();}
+    function playBuySound(){
+      initAudio();
+      const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+      osc.type='square';osc.frequency.setValueAtTime(600,audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1200,audioCtx.currentTime+0.1);
+      gain.gain.setValueAtTime(0.1,audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.2);
+      osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+0.2);
+    }
+
+    // Add product form
+    document.getElementById('add-product-form').addEventListener('submit',async(e)=>{
+      e.preventDefault();
+      if(products.length>=999){showStatus('Max 999 producten!',true);return;}
+      const name=document.getElementById('inp-name').value.trim();
+      const price=document.getElementById('inp-price').value.trim();
+      const image_url=document.getElementById('inp-image').value.trim();
+      const description=document.getElementById('inp-description').value.trim();
+      const platform=document.getElementById('inp-platform').value;
+      const genre=document.getElementById('inp-genre').value;
+      const stock=parseInt(document.getElementById('inp-stock').value)||10;
+      const badge=document.getElementById('inp-badge').value;
+      const sale_price=document.getElementById('inp-sale-price').value.trim();
+      if(!name||!price)return;
+      const btn=e.target.querySelector('button[type="submit"]');
+      btn.disabled=true;btn.style.opacity='0.5';
+      const result=await window.dataSdk.create({name,price,image_url,description,platform,genre,stock,badge,rating:Math.round(Math.random()*20+30)/10,review_count:Math.floor(Math.random()*200),popular:badge==='Popular'||badge==='Bestseller',sale_price});
+      btn.disabled=false;btn.style.opacity='1';
+      if(result.isOk){e.target.reset();showStatus('Product toegevoegd! 🎮',false);}
+      else showStatus('Fout bij toevoegen.',true);
+    });
+
+    function showStatus(msg,isError){
+      const el=document.getElementById('form-status');
+      el.textContent=msg;el.className='mt-2 text-sm '+(isError?'text-red-400':'text-green-400');
+      el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),3000);
+    }
+
+    // Data SDK
+    const dataHandler={
+      onDataChanged(data){
+        products=data;
+        renderProducts();
+        renderDeal();
+      }
+    };
+
+    // Chatbot AI
+    const chatbotKnowledge={
+      'verzending':{ title:'📦 Verzending', answer:'Gratis verzending bij bestellingen boven €50. Andere bestellingen kosten €4,95. Levering duurt 2-4 werkdagen (1-2 voor grote bestellingen).' },
+      'verzendkosten':{ title:'📦 Verzendkosten', answer:'Gratis verzending voor bestellingen > €50. Standaard verzending: €4,95. Expressverzending niet beschikbaar.' },
+      'korting':{ title:'🏷️ Kortingscodes', answer:'Beschikbare codes: GAME10 (10%), NEON20 (20%), GAMER5 (5%), MEGA25 (25%), SUMMER15 (15%), NEWGAMER30 (30%), ELITE40 (40%), FLASH5 (5%). Daily spin kan extra codes geven!' },
+      'kortingscode':{ title:'🏷️ Kortingscodes', answer:'Beschikbare codes: GAME10 (10%), NEON20 (20%), GAMER5 (5%), MEGA25 (25%), SUMMER15 (15%), NEWGAMER30 (30%), ELITE40 (40%), FLASH5 (5%). Daily spin kan extra codes geven!' },
+      'spin':{ title:'🎰 Draairad', answer:'Je kunt eenmaal per dag het draairad gebruiken. Je kunt 5%, 10%, 15% of 25% korting winnen op je volgende aankoop!' },
+      'draairad':{ title:'🎰 Draairad', answer:'Je kunt eenmaal per dag het draairad gebruiken. Je kunt 5%, 10%, 15% of 25% korting winnen op je volgende aankoop!' },
+      'wishlist':{ title:'❤️ Verlanglijst', answer:'Klik op het hartje op producten om ze aan je verlanglijst toe te voegen. Je verlanglijst wordt opgeslagen in je browser.' },
+      'vergelijken':{ title:'🔍 Vergelijken', answer:'Selecteer tot 3 producten via het vergelijken icoon om ze naast elkaar te bekijken. Perfect om specs te checken!' },
+      'achievements':{ title:'🏆 Achievements', answer:'Verdien XP door bestellingen te plaatsen. Unlock achievements voor rewards! Level up van Bronze naar Diamond.' },
+      'platform':{ title:'🎮 Platforms', answer:'We hebben games voor PC, PlayStation, Xbox en Nintendo beschikbaar. Gebruik de filter om per platform te zoeken!' },
+      'genre':{ title:'🎯 Genres', answer:'Beschikbare genres: FPS, RPG, Racing, Adventure en Sports. Filter op genre om je favoriete spelsoort te vinden!' },
+      'hallo':{ title:'👋 Hallo!', answer:'Welkom in de Republic of Gamers Shop! Ik ben je AI assistent. Vraag me iets over verzending, kortingen, of producten!' },
+      'hoe gaat':{ title:'👋 Hallo!', answer:'Welkom in de Republic of Gamers Shop! Ik ben je AI assistent. Vraag me iets over verzending, kortingen, of producten!' },
+      'help':{ title:'ℹ️ Hulp', answer:'Ik kan je helpen met: verzending, kortingscodes, draairad, wishlist, vergelijken, achievements, platforms en genres. Wat wil je weten?' }
+    };
+
+    function findAnswer(query){
+      const q=query.toLowerCase().trim();
+      for(const[key,data] of Object.entries(chatbotKnowledge)){
+        if(q.includes(key))return data;
+      }
+      return null;
+    }
+
+    function addChatMessage(text,isUser){
+      const container=document.getElementById('chatbot-messages');
+      const msg=document.createElement('div');
+      msg.className=`flex ${isUser?'justify-end':'justify-start'}`;
+      msg.innerHTML=`<div class="max-w-xs px-3 py-2 rounded ${isUser?'accent-bg text-black':'surface-bg neon-border text-white'} text-xs">${text}</div>`;
+      container.appendChild(msg);
+      container.scrollTop=container.scrollHeight;
+    }
+
+    const chatbotBtn=document.getElementById('chatbot-btn');
+    const chatbotPanel=document.getElementById('chatbot-panel');
+    const chatbotClose=document.getElementById('chatbot-close');
+    const chatbotInput=document.getElementById('chatbot-input');
+    const chatbotSend=document.getElementById('chatbot-send');
+
+    chatbotBtn.addEventListener('click',()=>{
+      chatbotPanel.classList.remove('hidden');
+      if(document.getElementById('chatbot-messages').children.length===0){
+        setTimeout(()=>addChatMessage('Hallo! 👋 Ik ben je AI assistent. Hoe kan ik je helpen?',false),300);
+      }
+    });
+
+    chatbotClose.addEventListener('click',()=>chatbotPanel.classList.add('hidden'));
+
+    function sendChatMessage(){
+      const text=chatbotInput.value.trim();
+      if(!text)return;
+      addChatMessage(text,true);
+      chatbotInput.value='';
+      setTimeout(()=>{
+        const answer=findAnswer(text);
+        if(answer)addChatMessage(`${answer.title}\n\n${answer.answer}`,false);
+        else addChatMessage('Hmm, ik begrijp je vraag niet. Probeer iets te vragen over verzending, kortingen, of producten! 🤔',false);
+      },500);
+    }
+
+    chatbotSend.addEventListener('click',sendChatMessage);
+    chatbotInput.addEventListener('keypress',e=>{if(e.key==='Enter')sendChatMessage();});
+
+    // Player Profile
+    function loadProfile(){
+      const saved=JSON.parse(localStorage.getItem('rog_profile')||'null');
+      if(saved){
+        updateProfileDisplay(saved.name,saved.avatar);
+        document.getElementById('profile-name-input').value=saved.name;
+        document.getElementById('profile-modal-avatar').src=saved.avatar;
+      }else{
+        // Set default avatar from first config entry
+        document.getElementById('profile-modal-avatar').dataset.templateId='avatar-1';
+      }
+    }
+
+    function updateProfileDisplay(name,avatar){
+      document.getElementById('profile-name').textContent=name;
+      document.getElementById('profile-avatar').src=avatar;
+    }
+
+    function renderAvatarOptions(){
+      const container=document.getElementById('avatar-options');
+      container.innerHTML='';
+      const AVATAR_CONFIG=[
+        {id:'avatar-1',templateId:'avatar-1'},
+        {id:'avatar-2',templateId:'avatar-2'},
+        {id:'avatar-3',templateId:'avatar-3'},
+        {id:'avatar-4',templateId:'avatar-4'},
+        {id:'avatar-5',templateId:'avatar-5'},
+        {id:'avatar-6',templateId:'avatar-6'}
+      ];
+      AVATAR_CONFIG.forEach(avatar=>{
+        const btn=document.createElement('button');
+        btn.type='button';
+        btn.className='w-full aspect-square rounded-lg overflow-hidden border-2 border-[#333] hover:border-[var(--accent)] transition-all';
+        const img=document.createElement('img');
+        img.alt='Avatar';
+        img.className='w-full h-full object-cover';
+        img.dataset.templateId=avatar.templateId;
+        btn.appendChild(img);
+        btn.addEventListener('click',(e)=>{
+          e.preventDefault();
+          container.querySelectorAll('button').forEach(b=>b.classList.remove('neon-border'));
+          btn.classList.add('neon-border');
+          document.getElementById('profile-modal-avatar').src=img.src;
+          document.getElementById('profile-custom-url').value='';
+        });
+        container.appendChild(btn);
+      });
+      // Select current avatar
+      const current=document.getElementById('profile-modal-avatar').src;
+      container.querySelectorAll('button').forEach(btn=>{
+        const img=btn.querySelector('img');
+        if(img.src.split('?')[0]===current.split('?')[0]){
+          btn.classList.add('neon-border');
+        }
+      });
+    }
+
+    document.getElementById('profile-custom-url').addEventListener('input',(e)=>{
+      const url=e.target.value.trim();
+      if(url){
+        document.getElementById('avatar-options').querySelectorAll('button').forEach(b=>b.classList.remove('neon-border'));
+        document.getElementById('profile-modal-avatar').src=url;
+      }
+    });
+
+    document.getElementById('profile-button').addEventListener('click',()=>{
+      renderAvatarOptions();
+      document.getElementById('profile-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('profile-close').addEventListener('click',()=>document.getElementById('profile-modal').classList.add('hidden'));
+
+    document.getElementById('profile-form').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const name=document.getElementById('profile-name-input').value.trim();
+      const avatar=document.getElementById('profile-modal-avatar').src;
+      if(name){
+        localStorage.setItem('rog_profile',JSON.stringify({name,avatar}));
+        updateProfileDisplay(name,avatar);
+        document.getElementById('profile-modal').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('profile-logout-btn').addEventListener('click',()=>{
+      localStorage.removeItem('rog_profile');
+      localStorage.removeItem('rog_wishlist');
+      localStorage.removeItem('rog_xp');
+      localStorage.removeItem('rog_achievements');
+      localStorage.removeItem('rog_orders');
+      localStorage.removeItem('rog_revenue');
+      localStorage.removeItem('rog_last_spin');
+      location.reload();
+    });
+
+    // PC Rental Modal
+    document.getElementById('rental-btn').addEventListener('click',()=>{
+      document.getElementById('rental-modal').classList.remove('hidden');
+    });
+    document.getElementById('rental-close').addEventListener('click',()=>{
+      document.getElementById('rental-modal').classList.add('hidden');
+    });
+
+    // Rental form
+    document.getElementById('rental-form').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const name=document.getElementById('rental-name').value.trim();
+      const email=document.getElementById('rental-email').value.trim();
+      const datetime=document.getElementById('rental-datetime').value;
+      if(!name||!email||!datetime)return;
+      const btn=e.target.querySelector('button[type="submit"]');
+      const statusEl=document.getElementById('rental-status');
+      btn.disabled=true;btn.style.opacity='0.5';
+      statusEl.textContent='Reservering wordt verwerkt...';
+      statusEl.className='mt-3 text-sm text-green-400';
+      statusEl.classList.remove('hidden');
+      setTimeout(()=>{
+        statusEl.textContent='✅ Reservering bevestigd! We sturen je een bevestigingsmail op '+email;
+        btn.disabled=false;btn.style.opacity='1';
+        e.target.reset();
+        setTimeout(()=>{
+          document.getElementById('rental-modal').classList.add('hidden');
+          statusEl.classList.add('hidden');
+        },2000);
+      },1500);
+    });
+
+    // Intro screen
+    document.getElementById('enter-btn').addEventListener('click',()=>{
+      const intro=document.getElementById('intro-screen');
+      intro.style.animation='fadeOut 0.6s ease-out forwards';
+      setTimeout(()=>{
+        intro.remove();
+        document.getElementById('main-content').classList.remove('hidden');
+      },600);
+    });
+
+    // Add fade-out animation
+    const style=document.createElement('style');
+    style.textContent='@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }';
+    document.head.appendChild(style);
+
+    // Data SDK
+
+    (async()=>{
+      const r=await window.dataSdk.init(dataHandler);
+      if(!r.isOk)console.error('SDK init failed');
+      loadProfile();
+      lucide.createIcons();
+    })();
+
+
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1aaae0dc54f29d3',t:'MTc4Mzk3MDc5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
