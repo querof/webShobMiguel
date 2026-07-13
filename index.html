@@ -121,7 +121,7 @@
     </section><!-- Search & Filter -->
     <section class="mb-6 space-y-3">
      <div class="flex gap-2 flex-wrap">
-      <input id="search-input" type="text" placeholder="🔍 Zoek producten..." class="flex-1 min-w-[200px] rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"> <select id="filter-platform" class="rounded px-3 py-2 text-sm"> <option value="">Alle Platforms</option> <option value="PC">PC</option> <option value="PlayStation">PlayStation</option> <option value="Xbox">Xbox</option> <option value="Nintendo">Nintendo</option> </select> <select id="filter-genre" class="rounded px-3 py-2 text-sm"> <option value="">Alle Genres</option> <option value="FPS">FPS</option> <option value="RPG">RPG</option> <option value="Racing">Racing</option> <option value="Adventure">Adventure</option> <option value="Sports">Sports</option> </select> <select id="sort-select" class="rounded px-3 py-2 text-sm"> <option value="name">Naam</option> <option value="price-asc">Prijs ↑</option> <option value="price-desc">Prijs ↓</option> <option value="popular">Populariteit</option> </select>
+      <input id="search-input" type="text" placeholder="🔍 Zoek producten..." class="flex-1 min-w-[200px] rounded px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"> <select id="filter-platform" class="rounded px-3 py-2 text-sm"> <option value="">Alle Platforms</option> <option value="PC">PC</option> <option value="PlayStation">PlayStation</option> <option value="Xbox">Xbox</option> <option value="Nintendo">Nintendo</option> </select> <select id="filter-genre" class="rounded px-3 py-2 text-sm"> <option value="">Alle Genres</option> <option value="FPS">FPS</option> <option value="RPG">RPG</option> <option value="Racing">Racing</option> <option value="Adventure">Adventure</option> <option value="Sports">Sports</option> </select> <select id="sort-select" class="rounded px-3 py-2 text-sm"> <option value="newest">Nieuwste</option> <option value="name">Naam</option> <option value="price-asc">Prijs ↑</option> <option value="price-desc">Prijs ↓</option> <option value="popular">Populariteit</option> </select>
      </div>
     </section><!-- Product Grid -->
     <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -390,6 +390,157 @@
   <script src="/_sdk/719055fef2a85d14.editing_sdk.js" integrity="sha512-kFqrdGgIiTOsu307feB5Cy3JVP9IayftsmCIZ0csxYBGuBmJQPhyvcnmKR8F0fTW97h5s1gAvz3SumI8zJ6OxQ=="></script>
   <script>
 
+    const CANVA_CONFIG = {
+      texts: {
+        shopTitle: 'REPUBLIC OF GAMERS SHOP',
+        shopSubtitle: 'Next-Gen Gear // Limited Drops // Level Up',
+        cartTitle: 'Winkelwagen',
+        dealTitle: 'Dagdeal',
+        settingsTitle: 'Instellingen',
+        formTitle: 'Product Toevoegen',
+        checkoutTitle: 'Afrekenen',
+        rentalTitle: 'PC VERHUREN',
+        rentalDescription: 'Professionele Gaming PC Setup - €15/uur',
+        emptyProducts: 'Geen producten gevonden. Voeg er een toe!',
+        profileSave: 'Profiel Opslaan',
+        orderPlace: 'Bestelling Plaatsen',
+        addButton: 'Toevoegen',
+        labels: {
+          name: 'Naam',
+          price: 'Prijs',
+          image: 'Afbeelding URL',
+          description: 'Beschrijving',
+          accent: 'Accentkleur',
+          playerName: 'Speelernaam',
+          fullName: 'Volledige naam',
+          address: 'Adres',
+          city: 'Stad',
+          postal: 'Postcode'
+        },
+        stats: {
+          products: 'Producten',
+          orders: 'Bestellingen',
+          revenue: 'Omzet',
+          best: 'Meest Populair'
+        },
+        totalLabel: 'Totaal'
+      },
+      colors: {
+        pageBg: '#0a0a0a',
+        sectionBg: '#111111',
+        accent: '#ff0033',
+        text: '#ffffff',
+        labels: '#aaaaaa',
+        subtitle: '#ff003399'
+      },
+      images: {
+        rental: 'assets/img/pexels-photo-13071304.jpg',
+        avatars: {
+          avatar1: 'assets/img/pexels-photo-220453.jpg',
+          avatar2: 'assets/img/pexels-photo-614810.jpg',
+          avatar3: 'assets/img/pexels-photo-1239291.jpg',
+          avatar4: 'assets/img/pexels-photo-1181690.jpg',
+          avatar5: 'assets/img/pexels-photo-220453.jpg',
+          avatar6: 'assets/img/pexels-photo-614810.jpg'
+        }
+      }
+    };
+
+    function setTemplateText(templateId, text) {
+      document.querySelectorAll(`[data-template-id="${templateId}"]`).forEach((el) => {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+          el.placeholder = text;
+          return;
+        }
+        el.textContent = text;
+      });
+    }
+
+    function setTemplateImage(templateId, src) {
+      document.querySelectorAll(`[data-template-id="${templateId}"]`).forEach((el) => {
+        if (el.tagName === 'IMG') {
+          el.src = src;
+          el.loading = 'lazy';
+          el.onerror = () => {
+            el.src = CANVA_CONFIG.images.avatars.avatar1;
+          };
+        }
+      });
+    }
+
+    function applyCanvaConfig() {
+      const cfg = CANVA_CONFIG;
+
+      document.documentElement.style.setProperty('--bg', cfg.colors.pageBg);
+      document.documentElement.style.setProperty('--surface', cfg.colors.sectionBg);
+      document.documentElement.style.setProperty('--accent', cfg.colors.accent);
+      document.documentElement.style.setProperty('--text', cfg.colors.text);
+      document.documentElement.style.setProperty('--text-muted', cfg.colors.labels);
+
+      const subtitleEl = document.querySelector('[data-template-id="shop-subtitle"]');
+      if (subtitleEl) subtitleEl.style.color = cfg.colors.subtitle;
+
+      setTemplateText('shop-title', cfg.texts.shopTitle);
+      setTemplateText('shop-subtitle', cfg.texts.shopSubtitle);
+      setTemplateText('cart-title', cfg.texts.cartTitle);
+      setTemplateText('deal-title', cfg.texts.dealTitle);
+      setTemplateText('settings-title', cfg.texts.settingsTitle);
+      setTemplateText('form-title', cfg.texts.formTitle);
+      setTemplateText('checkout-title', cfg.texts.checkoutTitle);
+      setTemplateText('rental-title', cfg.texts.rentalTitle);
+      setTemplateText('rental-description', cfg.texts.rentalDescription);
+      setTemplateText('empty-state', cfg.texts.emptyProducts);
+      setTemplateText('profile-save-btn', cfg.texts.profileSave);
+      setTemplateText('checkout-confirm-btn', cfg.texts.orderPlace);
+      setTemplateText('btn-add-product', cfg.texts.addButton);
+
+      setTemplateText('label-name', cfg.texts.labels.name);
+      setTemplateText('label-price', cfg.texts.labels.price);
+      setTemplateText('label-image', cfg.texts.labels.image);
+      setTemplateText('label-description', cfg.texts.labels.description);
+      setTemplateText('label-accent', cfg.texts.labels.accent);
+      setTemplateText('profile-name-label', cfg.texts.labels.playerName);
+      setTemplateText('checkout-name-label', cfg.texts.labels.fullName);
+      setTemplateText('checkout-address-label', cfg.texts.labels.address);
+      setTemplateText('checkout-city-label', cfg.texts.labels.city);
+      setTemplateText('checkout-postal-label', cfg.texts.labels.postal);
+
+      setTemplateText('stat-products-label', cfg.texts.stats.products);
+      setTemplateText('stat-orders-label', cfg.texts.stats.orders);
+      setTemplateText('stat-revenue-label', cfg.texts.stats.revenue);
+      setTemplateText('stat-bestseller-label', cfg.texts.stats.best);
+      setTemplateText('cart-total-label', cfg.texts.totalLabel);
+
+      setTemplateImage('rental-image', cfg.images.rental);
+      setTemplateImage('avatar-1', cfg.images.avatars.avatar1);
+      setTemplateImage('avatar-2', cfg.images.avatars.avatar2);
+      setTemplateImage('avatar-3', cfg.images.avatars.avatar3);
+      setTemplateImage('avatar-4', cfg.images.avatars.avatar4);
+      setTemplateImage('avatar-5', cfg.images.avatars.avatar5);
+      setTemplateImage('avatar-6', cfg.images.avatars.avatar6);
+
+      const checkoutBtn = document.getElementById('checkout-btn');
+      if (checkoutBtn) checkoutBtn.textContent = cfg.texts.checkoutTitle;
+
+      const introTitle = document.querySelector('.intro-title');
+      if (introTitle) introTitle.textContent = cfg.texts.shopTitle;
+      const introSubtitle = document.querySelector('.intro-subtitle');
+      if (introSubtitle) introSubtitle.textContent = cfg.texts.shopSubtitle;
+
+      const profileName = document.getElementById('profile-name');
+      if (profileName && profileName.textContent.trim() === 'Speler') {
+        profileName.textContent = cfg.texts.labels.playerName;
+      }
+      const profileAvatar = document.getElementById('profile-avatar');
+      if (profileAvatar && !profileAvatar.getAttribute('src')) {
+        profileAvatar.src = cfg.images.avatars.avatar1;
+      }
+      const modalAvatar = document.getElementById('profile-modal-avatar');
+      if (modalAvatar && !modalAvatar.getAttribute('src')) {
+        modalAvatar.src = cfg.images.avatars.avatar1;
+      }
+    }
+
 
     // State
     let products = [];
@@ -401,6 +552,37 @@
     let discountPercent = 0;
     let orderCount = parseInt(localStorage.getItem('rog_orders') || '0');
     let totalRevenue = parseFloat(localStorage.getItem('rog_revenue') || '0');
+    const LOCAL_PRODUCTS_KEY = 'rog_products_local';
+    const hasDataSdk = !!(window.dataSdk && typeof window.dataSdk.init === 'function' && typeof window.dataSdk.create === 'function');
+    let usingLocalData = !hasDataSdk;
+
+    function normalizeProduct(p){
+      return {
+        ...p,
+        __backendId: p.__backendId || p.id || `local-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,
+        __createdAt: Number(p.__createdAt || p.createdAt || Date.now())
+      };
+    }
+
+    function saveLocalProducts(){
+      localStorage.setItem(LOCAL_PRODUCTS_KEY, JSON.stringify(products));
+    }
+
+    function loadLocalProducts(){
+      try{
+        const parsed = JSON.parse(localStorage.getItem(LOCAL_PRODUCTS_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed.map(normalizeProduct) : [];
+      }catch(_e){
+        return [];
+      }
+    }
+
+    function setProductsData(data){
+      products = (Array.isArray(data) ? data : []).map(normalizeProduct);
+      if (usingLocalData) saveLocalProducts();
+      renderProducts();
+      renderDeal();
+    }
 
     const DISCOUNT_CODES = { 'GAME10': 10, 'NEON20': 20, 'GAMER5': 5, 'MEGA25': 25, 'SUMMER15': 15, 'NEWGAMER30': 30, 'ELITE40': 40, 'FLASH5': 5 };
     const LEVELS = [{name:'Bronze',min:0},{name:'Silver',min:100},{name:'Gold',min:300},{name:'Diamond',min:700}];
@@ -495,7 +677,8 @@
       const genre=filterGenre.value;
       if(genre) filtered=filtered.filter(p=>p.genre===genre);
       const sort=sortSelect.value;
-      if(sort==='name') filtered.sort((a,b)=>a.name.localeCompare(b.name));
+      if(sort==='newest') filtered.sort((a,b)=>(b.__createdAt||0)-(a.__createdAt||0));
+      else if(sort==='name') filtered.sort((a,b)=>a.name.localeCompare(b.name));
       else if(sort==='price-asc') filtered.sort((a,b)=>parsePrice(a.price)-parsePrice(b.price));
       else if(sort==='price-desc') filtered.sort((a,b)=>parsePrice(b.price)-parsePrice(a.price));
       else if(sort==='popular') filtered.sort((a,b)=>(b.popular?1:0)-(a.popular?1:0)||(b.rating||0)-(a.rating||0));
@@ -565,9 +748,22 @@
         </div>`;
 
       card.querySelector('.add-cart-btn').addEventListener('click',()=>{if(p.stock!==0)addToCart(p);});
-      card.querySelector('.delete-btn').addEventListener('click',async()=>{card.style.opacity='0.4';await window.dataSdk.delete(p);});
+      card.querySelector('.delete-btn').addEventListener('click',async()=>{await deleteProduct(p,card);});
       card.querySelector('.wishlist-toggle').addEventListener('click',()=>toggleWishlist(p.__backendId));
       card.querySelector('.compare-toggle').addEventListener('click',()=>toggleCompare(p.__backendId));
+    }
+
+    async function deleteProduct(product, card){
+      if(card) card.style.opacity='0.4';
+      if(!usingLocalData && window.dataSdk && typeof window.dataSdk.delete === 'function'){
+        await window.dataSdk.delete(product);
+        return;
+      }
+      products = products.filter((p)=>p.__backendId!==product.__backendId);
+      saveLocalProducts();
+      renderProducts();
+      renderDeal();
+      renderAdmin();
     }
 
     // Cart
@@ -877,11 +1073,44 @@
       const badge=document.getElementById('inp-badge').value;
       const sale_price=document.getElementById('inp-sale-price').value.trim();
       if(!name||!price)return;
+      const newProduct=normalizeProduct({
+        name,
+        price,
+        image_url,
+        description,
+        platform,
+        genre,
+        stock,
+        badge,
+        rating:Math.round(Math.random()*20+30)/10,
+        review_count:Math.floor(Math.random()*200),
+        popular:badge==='Popular'||badge==='Bestseller',
+        sale_price,
+        __createdAt:Date.now()
+      });
       const btn=e.target.querySelector('button[type="submit"]');
       btn.disabled=true;btn.style.opacity='0.5';
-      const result=await window.dataSdk.create({name,price,image_url,description,platform,genre,stock,badge,rating:Math.round(Math.random()*20+30)/10,review_count:Math.floor(Math.random()*200),popular:badge==='Popular'||badge==='Bestseller',sale_price});
+
+      if(usingLocalData){
+        products=[newProduct,...products.filter((p)=>p.__backendId!==newProduct.__backendId)];
+        saveLocalProducts();
+        sortSelect.value='newest';
+        renderProducts();
+        renderDeal();
+        renderAdmin();
+        btn.disabled=false;btn.style.opacity='1';
+        e.target.reset();
+        showStatus('Product toegevoegd! 🎮',false);
+        return;
+      }
+
+      const result=await window.dataSdk.create(newProduct);
       btn.disabled=false;btn.style.opacity='1';
-      if(result.isOk){e.target.reset();showStatus('Product toegevoegd! 🎮',false);}
+      if(result.isOk){
+        sortSelect.value='newest';
+        e.target.reset();
+        showStatus('Product toegevoegd! 🎮',false);
+      }
       else showStatus('Fout bij toevoegen.',true);
     });
 
@@ -894,9 +1123,7 @@
     // Data SDK
     const dataHandler={
       onDataChanged(data){
-        products=data;
-        renderProducts();
-        renderDeal();
+        setProductsData(data);
       }
     };
 
@@ -986,6 +1213,14 @@
     function renderAvatarOptions(){
       const container=document.getElementById('avatar-options');
       container.innerHTML='';
+      const avatarSources={
+        'avatar-1':CANVA_CONFIG.images.avatars.avatar1,
+        'avatar-2':CANVA_CONFIG.images.avatars.avatar2,
+        'avatar-3':CANVA_CONFIG.images.avatars.avatar3,
+        'avatar-4':CANVA_CONFIG.images.avatars.avatar4,
+        'avatar-5':CANVA_CONFIG.images.avatars.avatar5,
+        'avatar-6':CANVA_CONFIG.images.avatars.avatar6
+      };
       const AVATAR_CONFIG=[
         {id:'avatar-1',templateId:'avatar-1'},
         {id:'avatar-2',templateId:'avatar-2'},
@@ -1002,6 +1237,8 @@
         img.alt='Avatar';
         img.className='w-full h-full object-cover';
         img.dataset.templateId=avatar.templateId;
+        img.src=avatarSources[avatar.templateId]||CANVA_CONFIG.images.avatars.avatar1;
+        img.onerror=()=>{img.src=CANVA_CONFIG.images.avatars.avatar1;};
         btn.appendChild(img);
         btn.addEventListener('click',(e)=>{
           e.preventDefault();
@@ -1109,8 +1346,18 @@
     // Data SDK
 
     (async()=>{
-      const r=await window.dataSdk.init(dataHandler);
-      if(!r.isOk)console.error('SDK init failed');
+      applyCanvaConfig();
+      if(hasDataSdk){
+        const r=await window.dataSdk.init(dataHandler);
+        if(!r.isOk){
+          console.error('SDK init failed, fallback naar lokale data.');
+          usingLocalData=true;
+          setProductsData(loadLocalProducts());
+        }
+      }else{
+        console.warn('Geen dataSdk gevonden, lokale data mode actief.');
+        setProductsData(loadLocalProducts());
+      }
       loadProfile();
       lucide.createIcons();
     })();
